@@ -8,6 +8,29 @@ const webinarUrl = 'https://anilp-associazione-nazionale-infermieri-liberi-profe
 type Choice = 'accepted' | 'rejected'
 type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; 'ga-disable-G-W1CT9XRFY5'?: boolean }
 const tagWindow = window as TagWindow
+const deniedConsent = {
+  analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+} as const
+const statisticsConsent = { ...deniedConsent, analytics_storage: 'granted' } as const
+let tagStarted = false
+let analyticsEnabled = false
+
+// Initialize only the local queue, not the external Google library.
+// Basic Consent Mode: no Google request before a saved statistics opt-in.
+tagWindow['ga-disable-G-W1CT9XRFY5'] = true
+tagWindow.dataLayer = tagWindow.dataLayer || []
+if (!tagWindow.gtag) {
+  // Google's documented queue uses an Arguments object.
+  // eslint-disable-next-line prefer-rest-params
+  tagWindow.gtag = function () { tagWindow.dataLayer!.push(arguments) }
+}
+tagWindow.gtag('consent', 'default', { ...deniedConsent })
+
+function stopTag() {
+  tagWindow['ga-disable-G-W1CT9XRFY5'] = true
+  if (analyticsEnabled) tagWindow.gtag?.('consent', 'update', { ...deniedConsent })
+  analyticsEnabled = false
+}
 
 function readPreference(): { choice: Choice; expires: number } | null {
   try {
@@ -33,16 +56,16 @@ function cleanLocation(path: string, search: string) {
 }
 
 function startTag() {
+  if (analyticsEnabled) return
+  const gtag = tagWindow.gtag
+  if (!gtag) return
   tagWindow['ga-disable-G-W1CT9XRFY5'] = false
-  if (tagWindow.gtag) return
-  tagWindow.dataLayer = tagWindow.dataLayer || []
-  // Google's documented gtag queue uses an Arguments object.
-  // eslint-disable-next-line prefer-rest-params
-  tagWindow.gtag = function () { tagWindow.dataLayer!.push(arguments) }
-  tagWindow.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
-  tagWindow.gtag('consent', 'update', { analytics_storage: 'granted' })
-  tagWindow.gtag('js', new Date())
-  tagWindow.gtag('config', measurementId, {
+  gtag('consent', 'update', { ...statisticsConsent })
+  analyticsEnabled = true
+  if (tagStarted) return
+  tagStarted = true
+  gtag('js', new Date())
+  gtag('config', measurementId, {
     send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
     cookie_expires: 15552000, cookie_update: false,
     page_location: cleanLocation(window.location.pathname, window.location.search),
@@ -119,7 +142,7 @@ export function AnalyticsConsent() {
       const saved = readPreference()
       if (preference?.choice === 'accepted' && saved?.choice !== 'accepted' &&
           (preference.expires <= Date.now() || saved?.choice === 'rejected')) {
-        tagWindow['ga-disable-G-W1CT9XRFY5'] = true
+        stopTag()
         clearAnalyticsCookies()
         lastPage.current = ''
         window.location.reload()
@@ -132,7 +155,7 @@ export function AnalyticsConsent() {
     const onStorage = (event: StorageEvent) => {
       if (storageUnavailable.current || (event.key !== preferenceKey && event.key !== null)) return
       if (preference?.choice === 'accepted' && readPreference()?.choice !== 'accepted') {
-        tagWindow['ga-disable-G-W1CT9XRFY5'] = true
+        stopTag()
         clearAnalyticsCookies()
         window.location.reload()
         return
@@ -158,10 +181,13 @@ export function AnalyticsConsent() {
     storageUnavailable.current = !stored
     setStorageWarning(!stored)
     if (!stored || next === 'rejected') {
-      tagWindow['ga-disable-G-W1CT9XRFY5'] = true
+      stopTag()
       lastPage.current = ''
       clearAnalyticsCookies()
       if (wasAccepted && stored) { window.location.reload(); return }
+    } else {
+      // Queue the grant immediately, before any navigation or measurement.
+      startTag()
     }
     setPreference(stored ? saved : { ...saved, choice: 'rejected' })
     setEditing(!stored && next === 'accepted')
