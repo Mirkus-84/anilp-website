@@ -53,7 +53,6 @@ export const navItems = [
   { label: 'Home', path: '/' },
   { label: 'Chi siamo', path: '/chi-siamo' },
   { label: 'Attività', path: '/attivita' },
-  { label: 'Eventi e formazione', path: '/eventi-formazione' },
   { label: 'Documenti', path: '/documenti' },
   { label: 'News', path: '/news' },
   { label: 'Diventa socio', path: '/diventa-socio' },
@@ -65,11 +64,16 @@ export const secondaryNavItems = [
   { label: 'Organi associativi', path: '/organi-associativi' },
   { label: 'Percorso costitutivo', path: '/percorso-costitutivo' },
   { label: 'Trasparenza', path: '/trasparenza' },
+  { label: 'Eventi e formazione', path: '/eventi-formazione' },
   { label: 'Convenzioni', path: '/convenzioni' },
   { label: 'Area riservata', path: '/area-riservata' },
 ]
 
 export const associationNavItems = [navItems[1], ...secondaryNavItems.slice(0, 4)]
+export const activityNavItems = [
+  { label: 'Aree di attività', path: '/attivita' },
+  { label: 'Eventi e formazione', path: '/eventi-formazione' },
+]
 
 export const pillars: Array<{ title: string; text: string; icon: LucideIcon }> = [
   {
@@ -118,6 +122,40 @@ export const documents = [
   { title: 'Comunicati ufficiali', text: 'Archivio delle comunicazioni istituzionali ANILP.', status: 'in aggiornamento' },
 ]
 
+export const webinars2027 = [
+  {
+    month: 'Febbraio 2027',
+    speaker: 'Mara Giunta',
+    bio: 'Infermiera esperta in medicina di longevità e rigenerativa.',
+    title: 'Longevity Nurse: la gestione infermieristica di un ambulatorio dedicato alla longevità',
+    subtitle: '',
+  },
+  {
+    month: 'Marzo 2027',
+    speaker: 'Thomas Facci',
+    bio: 'Infermiere di ricerca libero professionista, in passato direttore di progetto per una multinazionale farmaceutica. Esperto in ricerca clinica e business management.',
+    title: 'Gestione del tempo. Come mantenere i giusti equilibri in 10 minuti al giorno',
+    subtitle: '',
+  },
+  {
+    month: 'Aprile 2027',
+    speaker: 'Jessly Maria Yzquierdo Gonzales',
+    bio: '',
+    title: 'Oltre la ferita',
+    subtitle: 'Come costruire uno studio infermieristico tra cura, rigenerazione e prevenzione',
+  },
+  {
+    month: 'Maggio 2027',
+    speaker: 'Giorgio Padovan',
+    bio: '',
+    title: 'Dall’analisi dei bisogni all’analisi di mercato, il primo step per costruire un’attività imprenditoriale di successo',
+    subtitle: '',
+  },
+]
+
+export const webinarCalendarNotice = 'Le date, gli orari e le modalità di iscrizione saranno comunicati prossimamente.'
+export const webinarCalendarUrl = '/eventi-formazione#webinar-2027'
+
 export const news: Array<{
   slug: string
   title: string
@@ -131,6 +169,18 @@ export const news: Array<{
   sourceUrl?: string
   registrationUrl?: string
 }> = [
+  {
+    slug: 'calendario-webinar-anilp-2027',
+    title: 'Formazione ANILP: il calendario dei webinar da febbraio a maggio 2027',
+    date: '3 dicembre 2026',
+    category: 'Eventi e formazione',
+    excerpt: 'Quattro appuntamenti dedicati alla longevità, alla gestione del tempo, allo studio infermieristico e allo sviluppo imprenditoriale.',
+    paragraphs: [
+      'ANILP presenta il calendario dei webinar previsti da febbraio a maggio 2027, dedicati alle competenze cliniche, organizzative e imprenditoriali degli infermieri liberi professionisti.',
+      ...webinars2027.map((event) => [event.month + ' — ' + event.speaker + ': ' + event.title, event.subtitle, event.bio].filter(Boolean).join('. ')),
+      webinarCalendarNotice,
+    ],
+  },
   {
     slug: 'webinar-presentazione-anilp-3-dicembre-2026',
     title: 'ANILP incontra i professionisti: webinar del 3 dicembre',

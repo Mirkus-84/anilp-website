@@ -5,6 +5,7 @@ import { Hero } from '../components/Hero'
 import { NewsCard } from '../components/NewsCard'
 import { SectionTitle } from '../components/SectionTitle'
 import { Seo } from '../components/Seo'
+import { WebinarPreview } from '../components/WebinarPreview'
 import { StatusBadge } from '../components/StatusBadge'
 import { constitutionSteps, interestUrl, news, pillars } from '../data/site'
 
@@ -31,6 +32,7 @@ export function Home() {
         </section>
       )}
       <Hero />
+      <WebinarPreview />
 
       <section className="bg-white py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">

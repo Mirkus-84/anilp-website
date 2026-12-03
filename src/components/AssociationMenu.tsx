@@ -1,19 +1,21 @@
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { associationNavItems } from '../data/site'
+import { associationNavItems, activityNavItems } from '../data/site'
 
 type AssociationMenuProps = {
   mobile?: boolean
+  kind?: 'association' | 'activity'
 }
 
-export function AssociationMenu({ mobile = false }: AssociationMenuProps) {
+export function AssociationMenu({ mobile = false, kind = 'association' }: AssociationMenuProps) {
   const { pathname } = useLocation()
-  const active = associationNavItems.some((item) => item.path === pathname)
+  const items = kind === 'activity' ? activityNavItems : associationNavItems
+  const active = items.some((item) => item.path === pathname)
   const [expanded, setExpanded] = useState(mobile && active)
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const panelId = mobile ? 'association-mobile-links' : 'association-desktop-links'
+  const panelId = `${kind}-${mobile ? 'mobile' : 'desktop'}-links`
 
   useEffect(() => {
     if (!expanded || mobile) return
@@ -61,7 +63,7 @@ export function AssociationMenu({ mobile = false }: AssociationMenuProps) {
           })
         }}
       >
-        Associazione
+        {kind === 'activity' ? 'Attività' : 'Associazione'}
         <ChevronDown className={`h-4 w-4 shrink-0 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       <ul
@@ -71,7 +73,7 @@ export function AssociationMenu({ mobile = false }: AssociationMenuProps) {
           ? 'mt-1 space-y-1 border-l-2 border-[#D9E1E8] pl-3 ml-5'
           : 'absolute left-0 top-full mt-2 w-64 space-y-1 rounded-md border border-[#D9E1E8] bg-white p-2 shadow-lg shadow-slate-950/10'}
       >
-        {associationNavItems.map((item) => (
+        {items.map((item) => (
           <li key={item.path}>
             <NavLink
               to={item.path}

@@ -30,6 +30,8 @@ export function Header() {
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Navigazione principale">
           {navItems.map((item) => item.path === '/chi-siamo' ? (
             <AssociationMenu key={item.path} />
+          ) : item.path === '/attivita' ? (
+            <AssociationMenu key={item.path} kind="activity" />
           ) : (
             <NavLink
               key={item.path}

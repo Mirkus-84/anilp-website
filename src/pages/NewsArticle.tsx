@@ -3,7 +3,7 @@ import { CTAButton } from '../components/CTAButton'
 import { PageHero } from '../components/PageHero'
 import { PhotoGallery } from '../components/PhotoGallery'
 import { Seo } from '../components/Seo'
-import { news } from '../data/site'
+import { news, webinarCalendarUrl } from '../data/site'
 
 export function NewsArticle() {
   const { slug } = useParams()
@@ -41,6 +41,7 @@ export function NewsArticle() {
             {article.slug === 'domande-di-ammissione-anilp-aperte' && <CTAButton to="/diventa-socio">Presenta la domanda su Yapla</CTAButton>}
             {article.sourceUrl && <CTAButton to={article.sourceUrl} variant="secondary" external>Notizia ufficiale OPI Venezia</CTAButton>}
             {article.slug === 'webinar-presentazione-anilp-3-dicembre-2026' && <CTAButton to="/webinar">Vai alla pagina del webinar</CTAButton>}
+            {article.slug === 'calendario-webinar-anilp-2027' && <CTAButton to={webinarCalendarUrl}>Consulta il calendario webinar</CTAButton>}
             {article.registrationUrl && <CTAButton to={article.registrationUrl} external>Modulo iscrizione all’evento</CTAButton>}
           </div>
         </div>

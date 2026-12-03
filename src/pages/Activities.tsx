@@ -1,6 +1,7 @@
 import { ActivityCard } from '../components/ActivityCard'
 import { PageHero } from '../components/PageHero'
 import { Seo } from '../components/Seo'
+import { WebinarPreview } from '../components/WebinarPreview'
 import { activities } from '../data/site'
 
 export function Activities() {
@@ -15,6 +16,7 @@ export function Activities() {
         title="Attività"
         text="ANILP intende sviluppare iniziative professionali, legislative, formative, informative e organizzative per gli associati."
       />
+      <WebinarPreview />
       <section className="bg-slate-50 py-20">
         <div className="container-page grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {activities.map((item) => (

@@ -84,6 +84,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         <nav className="grid min-h-0 flex-1 content-start gap-1 overflow-y-auto bg-white px-6 py-4" aria-label="Navigazione mobile">
           {navItems.map((item) => item.path === '/chi-siamo' ? (
             <AssociationMenu key={item.path} mobile />
+          ) : item.path === '/attivita' ? (
+            <AssociationMenu key={item.path} kind="activity" mobile />
           ) : (
             <NavLink
               key={item.path}
