@@ -122,7 +122,32 @@ export const documents = [
   { title: 'Comunicati ufficiali', text: 'Archivio delle comunicazioni istituzionali ANILP.', status: 'in aggiornamento' },
 ]
 
-export const webinars2027 = [
+export const webinarCalendarTitle = 'Calendario webinar 2026–2027'
+
+export const webinars2027: Array<{
+  month: string
+  dateLabel?: string
+  speaker: string
+  bio: string
+  title: string
+  subtitle: string
+}> = [
+  {
+    month: 'Dicembre 2026',
+    dateLabel: '23 dicembre 2026 (data da confermare)',
+    speaker: 'Giovanni Anelli',
+    bio: '',
+    title: 'Nuove diciture in fattura dal 1° gennaio 2027',
+    subtitle: '',
+  },
+  {
+    month: 'Gennaio 2027',
+    dateLabel: '13 gennaio 2027',
+    speaker: 'Giovanni Anelli',
+    bio: '',
+    title: 'Il nuovo regime forfettario',
+    subtitle: '',
+  },
   {
     month: 'Febbraio 2027',
     speaker: 'Mara Giunta',
@@ -153,7 +178,7 @@ export const webinars2027 = [
   },
 ]
 
-export const webinarCalendarNotice = 'Le date, gli orari e le modalità di iscrizione saranno comunicati prossimamente.'
+export const webinarCalendarNotice = 'Le date mancanti, la conferma della data di dicembre, gli orari e le modalità di iscrizione saranno comunicati prossimamente.'
 export const webinarCalendarUrl = '/eventi-formazione#webinar-2027'
 
 export const news: Array<{
@@ -171,13 +196,13 @@ export const news: Array<{
 }> = [
   {
     slug: 'calendario-webinar-anilp-2027',
-    title: 'Formazione ANILP: il calendario dei webinar da febbraio a maggio 2027',
+    title: 'Formazione ANILP: il calendario dei webinar da dicembre 2026 a maggio 2027',
     date: '3 dicembre 2026',
     category: 'Eventi e formazione',
-    excerpt: 'Quattro appuntamenti dedicati alla longevità, alla gestione del tempo, allo studio infermieristico e allo sviluppo imprenditoriale.',
+    excerpt: 'Sei appuntamenti dedicati alla fiscalità, alla longevità, alla gestione del tempo, allo studio infermieristico e allo sviluppo imprenditoriale.',
     paragraphs: [
-      'ANILP presenta il calendario dei webinar previsti da febbraio a maggio 2027, dedicati alle competenze cliniche, organizzative e imprenditoriali degli infermieri liberi professionisti.',
-      ...webinars2027.map((event) => [event.month + ' — ' + event.speaker + ': ' + event.title, event.subtitle, event.bio].filter(Boolean).join('. ')),
+      'ANILP presenta il calendario dei webinar previsti da dicembre 2026 a maggio 2027, dedicati agli aspetti fiscali e alle competenze cliniche, organizzative e imprenditoriali degli infermieri liberi professionisti.',
+      ...webinars2027.map((event) => [(event.dateLabel ?? event.month) + ' — ' + event.speaker + ': ' + event.title, event.subtitle, event.bio].filter(Boolean).join('. ')),
       webinarCalendarNotice,
     ],
   },

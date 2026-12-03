@@ -3,7 +3,7 @@ import { Card } from '../components/Card'
 import { PageHero } from '../components/PageHero'
 import { CTAButton } from '../components/CTAButton'
 import { Seo } from '../components/Seo'
-import { webinars2027, webinarCalendarNotice } from '../data/site'
+import { webinars2027, webinarCalendarNotice, webinarCalendarTitle } from '../data/site'
 
 export function Events() {
   const items = ['Congressi', 'Corsi', 'Tavoli tecnici', 'Incontri territoriali', 'Attività ECM future']
@@ -45,14 +45,14 @@ export function Events() {
       <section className="bg-slate-50 py-12 sm:py-16" aria-labelledby="webinar-2027">
         <div className="container-page">
           <p className="text-sm font-bold uppercase tracking-wide text-[#066B67]">Formazione ANILP</p>
-          <h2 id="webinar-2027" className="scroll-mt-24 mt-3 text-3xl font-black text-[#1E2A44]">Calendario webinar 2027</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-[#475569]">Quattro appuntamenti dedicati allo sviluppo delle competenze cliniche, organizzative e imprenditoriali dell’infermiere libero professionista, da febbraio a maggio.</p>
+          <h2 id="webinar-2027" className="scroll-mt-24 mt-3 text-3xl font-black text-[#1E2A44]">{webinarCalendarTitle}</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-[#475569]">Sei appuntamenti dedicati alla fiscalità e allo sviluppo delle competenze cliniche, organizzative e imprenditoriali dell’infermiere libero professionista, da dicembre 2026 a maggio 2027.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {webinars2027.map((webinar) => (
               <Card key={webinar.month} className="border-l-4 border-l-[#087F7A]">
                 <div className="flex items-center gap-2 text-[#066B67]">
                   <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <p className="text-sm font-bold uppercase tracking-wide">{webinar.month}</p>
+                  <p className="text-sm font-bold uppercase tracking-wide">{webinar.dateLabel ?? webinar.month}</p>
                 </div>
                 <h3 className="mt-4 text-xl font-black text-[#1E2A44]">{webinar.title}</h3>
                 {webinar.subtitle && <p className="mt-2 leading-7 text-[#334155]">{webinar.subtitle}</p>}
