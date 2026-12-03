@@ -5,7 +5,37 @@ import { CTAButton } from '../components/CTAButton'
 import { Seo } from '../components/Seo'
 
 export function Events() {
-  const items = ['Webinar', 'Congressi', 'Corsi', 'Tavoli tecnici', 'Incontri territoriali', 'Attività ECM future']
+  const items = ['Congressi', 'Corsi', 'Tavoli tecnici', 'Incontri territoriali', 'Attività ECM future']
+  const webinars = [
+    {
+      month: 'Febbraio 2027',
+      speaker: 'Mara Giunta',
+      bio: 'Infermiera esperta in medicina di longevità e rigenerativa.',
+      title: 'Longevity Nurse: la gestione infermieristica di un ambulatorio dedicato alla longevità',
+      subtitle: '',
+    },
+    {
+      month: 'Marzo 2027',
+      speaker: 'Thomas Facci',
+      bio: 'Infermiere di ricerca libero professionista, in passato direttore di progetto per una multinazionale farmaceutica. Esperto in ricerca clinica e business management.',
+      title: 'Gestione del tempo. Come mantenere i giusti equilibri in 10 minuti al giorno',
+      subtitle: '',
+    },
+    {
+      month: 'Aprile 2027',
+      speaker: 'Jessly Maria Yzquierdo Gonzales',
+      bio: '',
+      title: 'Oltre la ferita',
+      subtitle: 'Come costruire uno studio infermieristico tra cura, rigenerazione e prevenzione',
+    },
+    {
+      month: 'Maggio 2027',
+      speaker: 'Giorgio Padovan',
+      bio: '',
+      title: 'Dall’analisi dei bisogni all’analisi di mercato, il primo step per costruire un’attività imprenditoriale di successo',
+      subtitle: '',
+    },
+  ]
 
   return (
     <>
@@ -41,7 +71,29 @@ export function Events() {
           </Card>
         </div>
       </section>
-      <section className="bg-slate-50 py-20">
+      <section className="bg-slate-50 py-12 sm:py-16" aria-labelledby="webinar-2027">
+        <div className="container-page">
+          <p className="text-sm font-bold uppercase tracking-wide text-[#066B67]">Formazione ANILP</p>
+          <h2 id="webinar-2027" className="mt-3 text-3xl font-black text-[#1E2A44]">Calendario webinar 2027</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-[#475569]">Quattro appuntamenti dedicati allo sviluppo delle competenze cliniche, organizzative e imprenditoriali dell’infermiere libero professionista, da febbraio a maggio.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {webinars.map((webinar) => (
+              <Card key={webinar.month} className="border-l-4 border-l-[#087F7A]">
+                <div className="flex items-center gap-2 text-[#066B67]">
+                  <CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <p className="text-sm font-bold uppercase tracking-wide">{webinar.month}</p>
+                </div>
+                <h3 className="mt-4 text-xl font-black text-[#1E2A44]">{webinar.title}</h3>
+                {webinar.subtitle && <p className="mt-2 leading-7 text-[#334155]">{webinar.subtitle}</p>}
+                <p className="mt-5 font-bold text-[#066B67]">Con {webinar.speaker}</p>
+                {webinar.bio && <p className="mt-2 leading-7 text-[#475569]">{webinar.bio}</p>}
+              </Card>
+            ))}
+          </div>
+          <p className="mt-6 text-sm leading-6 text-[#475569]">Le date, gli orari e le modalità di iscrizione saranno comunicati prossimamente.</p>
+        </div>
+      </section>
+      <section className="bg-white py-20">
         <div className="container-page grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <Card key={item}>
