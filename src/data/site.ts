@@ -53,6 +53,7 @@ export const navItems = [
   { label: 'Home', path: '/' },
   { label: 'Chi siamo', path: '/chi-siamo' },
   { label: 'Attività', path: '/attivita' },
+  { label: 'Eventi e formazione', path: '/eventi-formazione' },
   { label: 'Documenti', path: '/documenti' },
   { label: 'News', path: '/news' },
   { label: 'Diventa socio', path: '/diventa-socio' },
@@ -64,7 +65,6 @@ export const secondaryNavItems = [
   { label: 'Organi associativi', path: '/organi-associativi' },
   { label: 'Percorso costitutivo', path: '/percorso-costitutivo' },
   { label: 'Trasparenza', path: '/trasparenza' },
-  { label: 'Eventi e formazione', path: '/eventi-formazione' },
   { label: 'Convenzioni', path: '/convenzioni' },
   { label: 'Area riservata', path: '/area-riservata' },
 ]
