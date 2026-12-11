@@ -18,6 +18,7 @@ import { ReservedArea } from './pages/ReservedArea'
 import { Transparency } from './pages/Transparency'
 import { EventPrivacy } from './pages/EventPrivacy'
 import { Webinar } from './pages/Webinar'
+import { fiscalWebinar } from './data/fiscalWebinar'
 
 const router = createBrowserRouter([
   {
@@ -34,7 +35,8 @@ const router = createBrowserRouter([
       { path: 'news', element: <News /> },
       { path: 'news/:slug', element: <NewsArticle /> },
       { path: 'eventi-formazione', element: <Events /> },
-      { path: 'webinar', element: <Webinar /> },
+      { path: 'webinar', element: <Webinar key="presentation" /> },
+      { path: fiscalWebinar.route.slice(1), element: <Webinar key="fiscal" edition="fiscal" /> },
       { path: 'privacy-eventi', element: <EventPrivacy /> },
       { path: 'convenzioni', element: <Conventions /> },
       { path: 'delegazioni-territoriali', element: <Navigate to="/chi-siamo" replace /> },

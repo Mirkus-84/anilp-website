@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { fiscalWebinar, fiscalRegistrationOpen } from '../data/fiscalWebinar'
 
 const measurementId = 'G-W1CT9XRFY5'
 const preferenceKey = 'anilp-analytics-choice-v1'
@@ -43,7 +44,7 @@ function readPreference(): { choice: Choice; expires: number } | null {
 }
 
 function cleanLocation(path: string, search: string) {
-  const allowed = /^\/(?:chi-siamo|soci-fondatori|organi-associativi|attivita|diventa-socio|documenti|news|eventi-formazione|webinar|privacy-eventi|convenzioni|percorso-costitutivo|trasparenza|contatti|privacy-policy|cookie-policy|area-riservata)?\/?$/
+  const allowed = /^\/(?:chi-siamo|soci-fondatori|organi-associativi|attivita|diventa-socio|documenti|news|eventi-formazione|webinar|webinar-fatturazione-2027|privacy-eventi|convenzioni|percorso-costitutivo|trasparenza|contatti|privacy-policy|cookie-policy|area-riservata)?\/?$/
   const url = new URL(allowed.test(path) ? path : path.startsWith('/news/') ? '/news/articolo' : '/', window.location.origin)
   const params = new URLSearchParams(search)
   if (path === '/webinar' && params.get('via') === 'shortlink') url.searchParams.set('via', 'shortlink')
@@ -51,7 +52,7 @@ function cleanLocation(path: string, search: string) {
   const mediums = ['social', 'email', 'referral', 'organic', 'cpc']
   if (sources.includes(params.get('utm_source') ?? '')) url.searchParams.set('utm_source', params.get('utm_source')!)
   if (mediums.includes(params.get('utm_medium') ?? '')) url.searchParams.set('utm_medium', params.get('utm_medium')!)
-  if (params.get('utm_campaign') === 'webinar_anilp_20261203') url.searchParams.set('utm_campaign', 'webinar_anilp_20261203')
+  if (['webinar_anilp_20261203', 'webinar_anilp_20261223'].includes(params.get('utm_campaign') ?? '')) url.searchParams.set('utm_campaign', params.get('utm_campaign')!)
   return url.href
 }
 
@@ -125,8 +126,10 @@ export function AnalyticsConsent() {
     if (choice !== 'accepted') return
     const handleClick = (event: MouseEvent) => {
       const anchor = event.target instanceof Element ? event.target.closest('a') : null
-      if (anchor?.href !== webinarUrl) return
-      tagWindow.gtag?.('event', 'webinar_registration_click', { event_code: 'anilp_20261203', link_url: webinarUrl, page_location: cleanLocation(window.location.pathname, window.location.search) })
+      const legacy = anchor?.href === webinarUrl
+      const fiscal = fiscalRegistrationOpen() && anchor?.href === fiscalWebinar.publicUrl
+      if (!legacy && !fiscal) return
+      tagWindow.gtag?.('event', 'webinar_registration_click', { event_code: legacy ? 'anilp_20261203' : fiscalWebinar.code, link_url: legacy ? webinarUrl : fiscalWebinar.publicUrl, page_location: cleanLocation(window.location.pathname, window.location.search) })
     }
     document.addEventListener('click', handleClick, true)
     return () => document.removeEventListener('click', handleClick, true)

@@ -4,6 +4,7 @@ import { PageHero } from '../components/PageHero'
 import { CTAButton } from '../components/CTAButton'
 import { Seo } from '../components/Seo'
 import { webinars2027, webinarCalendarNotice, webinarCalendarTitle } from '../data/site'
+import { fiscalWebinar } from '../data/fiscalWebinar'
 
 export function Events() {
   const items = ['Congressi', 'Corsi', 'Tavoli tecnici', 'Incontri territoriali', 'Attività ECM future']
@@ -58,6 +59,7 @@ export function Events() {
                 {webinar.subtitle && <p className="mt-2 leading-7 text-[#334155]">{webinar.subtitle}</p>}
                 <p className="mt-5 font-bold text-[#066B67]">Con {webinar.speaker}</p>
                 {webinar.bio && <p className="mt-2 leading-7 text-[#475569]">{webinar.bio}</p>}
+                {webinar.title === fiscalWebinar.title && <div className="mt-5"><CTAButton to={fiscalWebinar.route}>Dettagli e iscrizioni</CTAButton></div>}
               </Card>
             ))}
           </div>
