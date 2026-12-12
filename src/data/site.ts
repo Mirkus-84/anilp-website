@@ -134,7 +134,7 @@ export const webinars2027: Array<{
 }> = [
   {
     month: 'Dicembre 2026',
-    dateLabel: '23 dicembre 2026 (data da confermare)',
+    dateLabel: '23 dicembre 2026, ore 21:00–22:00',
     speaker: 'Giovanni Anelli',
     bio: '',
     title: 'Nuove diciture in fattura dal 1° gennaio 2027',

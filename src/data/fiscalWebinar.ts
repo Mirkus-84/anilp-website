@@ -8,7 +8,7 @@ export const fiscalWebinar = {
   time: '21:00 – 22:00 (ora italiana)',
   startsAt: '2026-12-23T21:00:00+01:00',
   endsAt: '2026-12-23T22:00:00+01:00',
-  dateConfirmed: false,
+  dateConfirmed: true,
   registrationReady: false,
   publicUrl: '',
   embedUrl: '',
@@ -21,7 +21,7 @@ export function isNewYaplaEventUrl(value: string) {
     return url.protocol === 'https:' && url.hostname === yaplaHost && !url.port &&
       !url.username && !url.password && !url.search && !url.hash &&
       /^\/it\/event-[0-9]+\/?$/.test(url.pathname) &&
-      !/^\/it\/event-134712\/?$/.test(url.pathname)
+      /^\/it\/event-136374\/?$/.test(url.pathname)
   } catch { return false }
 }
 export function fiscalRegistrationOpen(now: number = Date.now()) {
