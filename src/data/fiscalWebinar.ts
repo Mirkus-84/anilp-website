@@ -10,7 +10,7 @@ export const fiscalWebinar = {
   endsAt: '2026-12-23T22:00:00+01:00',
   registrationClosesAt: '2026-12-22T23:59:00+01:00',
   dateConfirmed: true,
-  registrationReady: false,
+  registrationReady: true,
   publicUrl: 'https://anilp-associazione-nazionale-infermieri-liberi-professionisti-1.s2.yapla.com/it/event-136374',
   embedUrl: '',
 }
