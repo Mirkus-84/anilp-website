@@ -39,7 +39,7 @@ export function Home() {
           <div className="container-page flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
             <div><p className="text-sm font-bold uppercase tracking-wide text-teal-200">Webinar ANILP · {fiscalWebinar.date}{!fiscalWebinar.dateConfirmed && ' (da confermare)'}</p>
               <h2 className="mt-1 text-xl font-black sm:text-2xl">{fiscalWebinar.title}</h2>
-              <p className="mt-1 text-sm text-slate-200">Con {fiscalWebinar.speaker} · {fiscalRegistrationOpen(now) ? 'Iscrizioni aperte' : 'Iscrizioni in preparazione'}</p></div>
+              <p className="mt-1 text-sm text-slate-200">Con {fiscalWebinar.speaker} · {now >= Date.parse(fiscalWebinar.registrationClosesAt) ? 'Iscrizioni concluse' : fiscalRegistrationOpen(now) ? 'Iscrizioni aperte' : 'Iscrizioni in preparazione'}</p></div>
             <CTAButton to={fiscalWebinar.route}>{fiscalRegistrationOpen(now) ? 'Iscriviti al webinar' : 'Scopri il webinar'}</CTAButton>
           </div>
         </section>

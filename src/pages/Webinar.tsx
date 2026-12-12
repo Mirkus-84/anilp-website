@@ -48,7 +48,7 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
     const timer = window.setInterval(() => setNow(Date.now()), 30000)
     return () => window.clearInterval(timer)
   }, [])
-  const closed = (!isFiscal || fiscalWebinar.dateConfirmed) && now >= Date.parse(startsAt)
+  const closed = (!isFiscal || fiscalWebinar.dateConfirmed) && now >= Date.parse(isFiscal ? fiscalWebinar.registrationClosesAt : startsAt)
   const canRegister = isFiscal ? fiscalRegistrationOpen(now) : !closed && registration.publicUrl.startsWith('https://')
   const canEmbed = canRegister && (isFiscal
     ? isNewYaplaEventUrl(registration.embedUrl) && new URL(registration.embedUrl).pathname === new URL(registration.publicUrl).pathname
@@ -106,7 +106,7 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
           <div><p className="font-bold text-[#066b67]">PARTECIPA</p><h2 className="mt-2 text-3xl font-black text-[#1e2a44] sm:text-4xl">{isFiscal ? "Partecipa al webinar." : "Prendi parte al dialogo."}</h2><p className="mt-5 text-slate-700">L’iscrizione al webinar è distinta dalla domanda di ammissione ad ANILP e non comporta l’adesione all’associazione.</p><p className="mt-4 text-slate-700">Per informazioni: <a className="font-semibold underline" href="mailto:eventi@anilp.it">eventi@anilp.it</a>.</p></div>
           <div className="rounded-2xl border border-[#d9e1e8] bg-white p-6 sm:p-8">
             <h3 className="text-2xl font-black text-[#1e2a44]">Registrazione al webinar</h3>
-            <p className="mt-3 text-slate-600">{isFiscal && !canRegister ? 'Le modalità di partecipazione saranno confermate prima dell’apertura delle iscrizioni.' : isFiscal ? 'Partecipazione gratuita, aperta a tutti. Il link Google Meet è riservato agli iscritti e sarà inviato tramite email in prossimità del webinar.' : 'Partecipazione gratuita, aperta a tutti. Riceverai via email le istruzioni per collegarti quando saranno disponibili.'}</p>
+            <p className="mt-3 text-slate-600">{isFiscal && !canRegister ? 'Le modalità di partecipazione saranno confermate prima dell’apertura delle iscrizioni.' : isFiscal ? 'Partecipazione gratuita, aperta a tutti. Iscrizioni entro il 22 dicembre alle 23:59. Il link Google Meet è riservato agli iscritti e sarà inviato tramite i promemoria via email.' : 'Partecipazione gratuita, aperta a tutti. Riceverai via email le istruzioni per collegarti quando saranno disponibili.'}</p>
             {canRegister ? <>
               <p className="mt-4 text-sm text-slate-600">Le iscrizioni sono gestite esclusivamente da Yapla. Prima dell’invio consulta l’informativa relativa all’evento sul portale. Per visualizzare il modulo incorporato, seleziona «Carica il modulo Yapla». Puoi anche aprirlo in una nuova scheda.</p>
               <div className="mt-5 flex flex-wrap gap-3">

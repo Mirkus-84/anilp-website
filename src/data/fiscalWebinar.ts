@@ -8,6 +8,7 @@ export const fiscalWebinar = {
   time: '21:00 – 22:00 (ora italiana)',
   startsAt: '2026-12-23T21:00:00+01:00',
   endsAt: '2026-12-23T22:00:00+01:00',
+  registrationClosesAt: '2026-12-22T23:59:00+01:00',
   dateConfirmed: true,
   registrationReady: false,
   publicUrl: 'https://anilp-associazione-nazionale-infermieri-liberi-professionisti-1.s2.yapla.com/it/event-136374',
@@ -26,5 +27,5 @@ export function isNewYaplaEventUrl(value: string) {
 }
 export function fiscalRegistrationOpen(now: number = Date.now()) {
   return fiscalWebinar.dateConfirmed && fiscalWebinar.registrationReady &&
-    now < Date.parse(fiscalWebinar.startsAt) && isNewYaplaEventUrl(fiscalWebinar.publicUrl)
+    now < Date.parse(fiscalWebinar.registrationClosesAt) && isNewYaplaEventUrl(fiscalWebinar.publicUrl)
 }
