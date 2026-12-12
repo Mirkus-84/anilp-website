@@ -4,6 +4,8 @@ export const fiscalWebinar = {
   code: 'anilp_20261223',
   title: 'Nuove diciture in fattura dal 1° gennaio 2027',
   speaker: 'Giovanni Anelli',
+  imageUrl: '/webinar/anilp-fatturazione-2026-12-23.png',
+  imageAlt: 'Webinar gratuito ANILP: nuove diciture in fattura dal 1° gennaio 2027, con Giovanni Anelli, 23 dicembre 2026 dalle 21 alle 22.',
   date: 'Mercoledì 23 dicembre 2026',
   time: '21:00 – 22:00 (ora italiana)',
   startsAt: '2026-12-23T21:00:00+01:00',

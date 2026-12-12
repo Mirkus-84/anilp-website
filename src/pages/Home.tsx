@@ -8,7 +8,8 @@ import { Seo } from '../components/Seo'
 import { WebinarPreview } from '../components/WebinarPreview'
 import { StatusBadge } from '../components/StatusBadge'
 import { constitutionSteps, interestUrl, news, pillars } from '../data/site'
-import { fiscalWebinar, fiscalRegistrationOpen } from '../data/fiscalWebinar'
+import { fiscalWebinar } from '../data/fiscalWebinar'
+import { FiscalWebinarFeature } from '../components/FiscalWebinarFeature'
 
 export function Home() {
   const [now, setNow] = useState(() => Date.now())
@@ -35,13 +36,8 @@ export function Home() {
         </section>
       )}
       {showFiscal && (
-        <section className="bg-[#1E2A44] py-5 text-white sm:py-6" aria-label="Prossimo webinar ANILP">
-          <div className="container-page flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-            <div><p className="text-sm font-bold uppercase tracking-wide text-teal-200">Webinar ANILP · {fiscalWebinar.date}{!fiscalWebinar.dateConfirmed && ' (da confermare)'}</p>
-              <h2 className="mt-1 text-xl font-black sm:text-2xl">{fiscalWebinar.title}</h2>
-              <p className="mt-1 text-sm text-slate-200">Con {fiscalWebinar.speaker} · {now >= Date.parse(fiscalWebinar.registrationClosesAt) ? 'Iscrizioni concluse' : fiscalRegistrationOpen(now) ? 'Iscrizioni aperte' : 'Iscrizioni in preparazione'}</p></div>
-            <CTAButton to={fiscalWebinar.route}>{fiscalRegistrationOpen(now) ? 'Iscriviti al webinar' : 'Scopri il webinar'}</CTAButton>
-          </div>
+        <section className="bg-[#E6F5F3] py-5 sm:py-6" aria-label="Prossimo webinar ANILP">
+          <div className="container-page"><FiscalWebinarFeature compact /></div>
         </section>
       )}
       <Hero />

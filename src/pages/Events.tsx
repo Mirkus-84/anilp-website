@@ -5,6 +5,7 @@ import { CTAButton } from '../components/CTAButton'
 import { Seo } from '../components/Seo'
 import { webinars2027, webinarCalendarNotice, webinarCalendarTitle } from '../data/site'
 import { fiscalWebinar } from '../data/fiscalWebinar'
+import { FiscalWebinarFeature } from '../components/FiscalWebinarFeature'
 
 export function Events() {
   const items = ['Congressi', 'Corsi', 'Tavoli tecnici', 'Incontri territoriali', 'Attività ECM future']
@@ -22,6 +23,8 @@ export function Events() {
       />
       <section className="bg-white py-12 sm:py-16">
         <div className="container-page">
+          <FiscalWebinarFeature />
+          <h2 className="mb-5 mt-10 text-2xl font-black text-[#1E2A44]">Eventi precedenti</h2>
           <Card className="mb-6 border-l-4 border-l-[#087F7A]">
             <p className="text-sm font-bold uppercase tracking-wide text-[#066B67]">3 dicembre 2026 · Online · Gratuito</p>
             <h2 className="mt-3 text-2xl font-black text-[#1E2A44]">ANILP – Il futuro della libera professione infermieristica</h2>
