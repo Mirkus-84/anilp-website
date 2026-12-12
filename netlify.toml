@@ -1,4 +1,16 @@
 [[redirects]]
+from = "/iscriviti-webinar-dicembre"
+to = "https://anilp-associazione-nazionale-infermieri-liberi-professionisti-1.s2.yapla.com/it/event-136374/register/anilp-nuove-diciture-in-fattura-dal-1-gennaio-2027/136374"
+status = 302
+force = true
+
+[[redirects]]
+from = "/iscriviti-webinar-dicembre/"
+to = "https://anilp-associazione-nazionale-infermieri-liberi-professionisti-1.s2.yapla.com/it/event-136374/register/anilp-nuove-diciture-in-fattura-dal-1-gennaio-2027/136374"
+status = 302
+force = true
+
+[[redirects]]
 from = "/iscriviti-webinar"
 to = "/webinar?via=shortlink"
 status = 302

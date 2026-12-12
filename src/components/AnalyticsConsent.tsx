@@ -127,9 +127,9 @@ export function AnalyticsConsent() {
     const handleClick = (event: MouseEvent) => {
       const anchor = event.target instanceof Element ? event.target.closest('a') : null
       const legacy = anchor?.href === webinarUrl
-      const fiscal = fiscalRegistrationOpen() && anchor?.href === fiscalWebinar.publicUrl
+      const fiscal = fiscalRegistrationOpen() && anchor?.href === fiscalWebinar.registrationUrl
       if (!legacy && !fiscal) return
-      tagWindow.gtag?.('event', 'webinar_registration_click', { event_code: legacy ? 'anilp_20261203' : fiscalWebinar.code, link_url: legacy ? webinarUrl : fiscalWebinar.publicUrl, page_location: cleanLocation(window.location.pathname, window.location.search) })
+      tagWindow.gtag?.('event', 'webinar_registration_click', { event_code: legacy ? 'anilp_20261203' : fiscalWebinar.code, link_url: legacy ? webinarUrl : fiscalWebinar.registrationUrl, page_location: cleanLocation(window.location.pathname, window.location.search) })
     }
     document.addEventListener('click', handleClick, true)
     return () => document.removeEventListener('click', handleClick, true)

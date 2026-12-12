@@ -24,7 +24,7 @@ export function FiscalWebinarFeature({ compact = false }: { compact?: boolean })
         <p className="mt-2 text-sm leading-6 text-[#475569]">Con {fiscalWebinar.speaker}. Regime forfettario e ordinario. Partecipazione gratuita, aperta a tutti.</p>
         {open && <p className="mt-2 text-sm font-semibold text-[#066B67]">Iscrizioni entro il {fiscalWebinar.registrationDeadlineLabel}.</p>}
         <div className="mt-4 flex flex-wrap gap-3">
-          {open && <CTAButton to={fiscalWebinar.publicUrl} external>Iscriviti gratuitamente</CTAButton>}
+          {open && <CTAButton to={fiscalWebinar.registrationUrl} external sameTab>Iscriviti gratuitamente</CTAButton>}
           <CTAButton to={fiscalWebinar.route} variant="secondary">{open ? 'Programma e informazioni' : 'Dettagli webinar'}</CTAButton>
         </div>
       </div>

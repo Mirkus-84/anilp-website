@@ -37,7 +37,7 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
     platform: 'Online su Google Meet',
     price: 'Gratuita, aperta a tutti',
   } : presentationEvent
-  const registration = isFiscal ? { publicUrl: fiscalWebinar.publicUrl, embedUrl: fiscalWebinar.embedUrl } : presentationRegistration
+  const registration = isFiscal ? { publicUrl: fiscalWebinar.registrationUrl, embedUrl: fiscalWebinar.embedUrl } : presentationRegistration
   const startsAt = isFiscal ? fiscalWebinar.startsAt : '2026-12-03T21:00:00+01:00'
   const agenda = isFiscal ? fiscalAgenda : presentationAgenda
   const { search } = useLocation()
@@ -64,7 +64,7 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
             <h1 className="text-4xl font-black leading-tight sm:text-6xl">{isFiscal ? fiscalWebinar.title : "Il futuro della libera professione infermieristica."}</h1>
             <p className="mt-6 text-xl font-semibold text-teal-100">{isFiscal ? "Con Giovanni Anelli" : "Incontra le persone. Scopri il progetto. Partecipa al cambiamento."}</p>
             <p className="mt-5 max-w-xl leading-7 text-slate-200">{isFiscal ? 'Giovanni Anelli approfondisce le novità della fatturazione elettronica dal 1° gennaio 2027, con attenzione alle nuove diciture in fattura e alle implicazioni operative per gli infermieri libero-professionisti in regime forfettario e ordinario.' : 'ANILP apre il dialogo con i professionisti di tutta Italia. Conosci chi sta costruendo l’associazione, la sua visione e le iniziative per dare una voce alla libera professione infermieristica.'}</p>
-            <a href={fromShortlink && canRegister ? registration.publicUrl : "#registrazione"} target={fromShortlink && canRegister ? "_blank" : undefined} rel={fromShortlink && canRegister ? "noopener noreferrer" : undefined} className="mt-8 inline-flex rounded-lg bg-white px-6 py-4 font-bold text-[#066b67] hover:bg-teal-50">{canRegister ? 'Iscriviti gratuitamente' : isFiscal && !closed ? 'Informazioni sulle iscrizioni' : 'Scopri come partecipare'}</a>
+            <a href={(isFiscal || fromShortlink) && canRegister ? registration.publicUrl : "#registrazione"} target={fromShortlink && canRegister ? "_blank" : undefined} rel={fromShortlink && canRegister ? "noopener noreferrer" : undefined} className="mt-8 inline-flex rounded-lg bg-white px-6 py-4 font-bold text-[#066b67] hover:bg-teal-50">{canRegister ? 'Iscriviti gratuitamente' : isFiscal && !closed ? 'Informazioni sulle iscrizioni' : 'Scopri come partecipare'}</a>
           </div>
           <div className="rounded-2xl border border-white/20 bg-white/10 p-6 sm:p-8">
             {isFiscal ? <img src={fiscalWebinar.imageUrl} alt={fiscalWebinar.imageAlt} width={1600} height={900} className="mb-6 h-auto w-full rounded-lg object-contain" /> : <img src="/Logo%20ANILP%20solo%20fiamma%20no%20sfondo.png" alt="" className="mb-6 h-20 w-20 object-contain" />}
@@ -84,7 +84,7 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
         <div className="container-page">
           <p className="font-bold text-[#066b67]">{isFiscal ? "PROGRAMMA INDICATIVO" : "L’INCONTRO"}</p>
           <h2 className="mt-2 text-3xl font-black text-[#1e2a44] sm:text-4xl">{isFiscal ? "Gli aggiornamenti fiscali del 2027" : "Una voce nazionale, un progetto condiviso."}</h2>
-          <p className="mt-4 max-w-3xl text-slate-600">{isFiscal ? 'Il programma definitivo sarà confermato dagli organizzatori. L’incontro è rivolto agli infermieri che esercitano o intendono esercitare la libera professione.' : 'Un appuntamento pensato per chi esercita già la libera professione e per chi desidera conoscerla meglio. Scopri come ANILP intende promuovere rappresentanza, autonomia, tutela e collaborazione tra professionisti.'}</p>
+          <p className="mt-4 max-w-3xl text-slate-600">{isFiscal ? 'L’incontro è rivolto agli infermieri che esercitano o intendono esercitare la libera professione.' : 'Un appuntamento pensato per chi esercita già la libera professione e per chi desidera conoscerla meglio. Scopri come ANILP intende promuovere rappresentanza, autonomia, tutela e collaborazione tra professionisti.'}</p>
           <div className={isFiscal ? "mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"}>
             {agenda.map(([n, title, description]) => <article key={n} className="rounded-xl border border-[#d9e1e8] bg-white p-6"><span className="text-xl font-black text-[#087f7a]">{n}</span><h3 className="mt-3 text-xl font-bold text-[#1e2a44]">{title}</h3><p className="mt-3 text-slate-600">{description}</p></article>)}
           </div>
@@ -108,10 +108,10 @@ export function Webinar({ edition = 'presentation' }: { edition?: 'presentation'
             <h3 className="text-2xl font-black text-[#1e2a44]">Registrazione al webinar</h3>
             <p className="mt-3 text-slate-600">{isFiscal && closed ? 'Le iscrizioni sono concluse. Il link di accesso viene inviato esclusivamente agli iscritti.' : isFiscal && !canRegister ? 'Le modalità di partecipazione saranno confermate prima dell’apertura delle iscrizioni.' : isFiscal ? 'Partecipazione gratuita, aperta a tutti. Iscrizioni entro il 23 dicembre alle 20:00. Il link Google Meet è riservato agli iscritti e sarà inviato tramite i promemoria via email.' : 'Partecipazione gratuita, aperta a tutti. Riceverai via email le istruzioni per collegarti quando saranno disponibili.'}</p>
             {canRegister ? <>
-              <p className="mt-4 text-sm text-slate-600">Le iscrizioni sono gestite esclusivamente da Yapla. Prima dell’invio consulta l’informativa relativa all’evento sul portale. {canEmbed ? "Per visualizzare il modulo incorporato, seleziona «Carica il modulo Yapla». Puoi anche aprirlo in una nuova scheda." : "Il pulsante di iscrizione apre il portale Yapla in una nuova scheda."}</p>
+              <p className="mt-4 text-sm text-slate-600">Le iscrizioni sono gestite esclusivamente da Yapla. Prima dell’invio consulta l’informativa relativa all’evento sul portale. {canEmbed ? "Per visualizzare il modulo incorporato, seleziona «Carica il modulo Yapla». Puoi anche aprirlo in una nuova scheda." : "Il pulsante apre direttamente il percorso di iscrizione Yapla."}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 {canEmbed && !embedLoaded && <button type="button" onClick={() => setEmbedLoaded(true)} className="rounded-lg bg-[#087f7a] px-5 py-3 font-bold text-white hover:bg-[#066b67]">Carica il modulo Yapla</button>}
-                <a href={registration.publicUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-[#087f7a] px-5 py-3 font-bold text-[#066b67] hover:bg-[#e6f5f3]">{canEmbed ? 'Apri il modulo in una nuova scheda' : 'Iscriviti gratuitamente su Yapla'}</a>
+                <a href={registration.publicUrl} target={isFiscal ? undefined : "_blank"} rel="noopener noreferrer" className="rounded-lg border border-[#087f7a] px-5 py-3 font-bold text-[#066b67] hover:bg-[#e6f5f3]">{canEmbed ? 'Apri il modulo in una nuova scheda' : 'Iscriviti gratuitamente'}</a>
               </div>
             </> : <p role="status" className="mt-4 rounded-lg bg-slate-100 p-4 font-semibold text-[#1e2a44]">{closed ? 'Le iscrizioni sono concluse.' : 'Le iscrizioni apriranno a breve. Il modulo Yapla è in preparazione.'}</p>}
             <Link to="/privacy-eventi" className="mt-5 block text-sm text-[#066b67] underline">Informativa privacy degli eventi</Link>
