@@ -22,7 +22,7 @@ export function FiscalWebinarFeature({ compact = false }: { compact?: boolean })
         <h2 className="mt-2 text-xl font-black sm:text-2xl">{fiscalWebinar.title}</h2>
         <p className="mt-2 text-sm font-semibold">23 dicembre 2026 · 21:00–22:00 · Google Meet</p>
         <p className="mt-2 text-sm leading-6 text-[#475569]">Con {fiscalWebinar.speaker}. Regime forfettario e ordinario. Partecipazione gratuita, aperta a tutti.</p>
-        {open && <p className="mt-2 text-sm font-semibold text-[#066B67]">Iscrizioni entro il 22 dicembre alle 23:59.</p>}
+        {open && <p className="mt-2 text-sm font-semibold text-[#066B67]">Iscrizioni entro il {fiscalWebinar.registrationDeadlineLabel}.</p>}
         <div className="mt-4 flex flex-wrap gap-3">
           {open && <CTAButton to={fiscalWebinar.publicUrl} external>Iscriviti gratuitamente</CTAButton>}
           <CTAButton to={fiscalWebinar.route} variant="secondary">{open ? 'Programma e informazioni' : 'Dettagli webinar'}</CTAButton>
