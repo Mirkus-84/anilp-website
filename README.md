@@ -129,7 +129,7 @@ Il menu Associazione raccoglie Chi siamo, Soci fondatori, Organi associativi, Pe
 
 ## Privacy e cookie
 
-I testi sono in `src/data/policies.tsx`, con indice e data di aggiornamento in `src/pages/Policy.tsx`. Descrivono la configurazione aggiornata al 22 ottobre 2026: sito statico su Netlify, nessun tracciatore pubblicitario di prima parte, font locali e integrazione esterna Yapla solo a seguito di una scelta esplicita dell’utente. La pagina di iscrizione incorpora il portale Yapla con un iframe, che può impiegare propri cookie e trattare dati tecnici o di registrazione. Il modulo prepara un URL `mailto:`; l’invio effettivo avviene dal programma di posta dell’utente.
+I testi sono in `src/data/policies.tsx`, con indice e data di aggiornamento in `src/pages/Policy.tsx`. Descrivono la configurazione aggiornata al 22 ottobre 2026: sito statico su Netlify, nessun tracciatore pubblicitario di prima parte, font locali e integrazione esterna Yapla solo a seguito di una scelta esplicita dell’utente. La pagina di iscrizione incorpora il portale Yapla con un iframe, che può impiegare propri cookie e trattare dati tecnici o di registrazione. Il modulo di contatto invia i dati a Netlify Forms tramite POST URL-encoded; il file `public/contact-form.html` registra il modulo `anilp-contact` e il campo honeypot. Le richieste sono consultabili nel pannello Forms. Le notifiche sono configurabili per info@anilp.it (il destinatario deve confermare l’indirizzo se richiesto da Netlify). L’email di conferma automatica al visitatore richiede un servizio di invio separato e non è attualmente attiva.
 
 Riferimenti primari: [GDPR](https://www.garanteprivacy.it/il-testo-del-regolamento), [FAQ cookie del Garante](https://www.garanteprivacy.it/faq/cookie), [Data Processing Agreement Netlify](https://www.netlify.com/pdf/netlify-dpa.pdf).
 
@@ -146,3 +146,9 @@ Il modulo esterno è ospitato da Yapla all'indirizzo definito nella costante `ya
 - mostra sempre un link diretto per aprire Yapla in una scheda separata in caso di incompatibilità del browser, cookie di terze parti o restrizioni di embedding.
 
 Yapla sconsiglia i siti monopagina integrati via iframe per le operazioni sensibili. Verificare manualmente l'intero flusso di registrazione su desktop e smartphone prima di promuovere la pagina. L'incorporamento non conferisce la qualifica di socio, che resta subordinata al Consiglio Direttivo.
+
+## Collaudo del modulo di contatto
+
+- Verificare che Netlify Forms abbia rilevato `anilp-contact` nel deploy di produzione e che le notifiche a info@anilp.it siano confermate.
+- Eseguire un solo invio di prova con dati non sensibili; verificare la conferma in pagina, la presenza del messaggio tra le richieste verificate (oppure nella cartella spam) e la ricezione della notifica. Verificare che il Reply-To corrisponda al campo email.
+- Controllare periodicamente il pannello Forms, limitare l’accesso agli incaricati, cancellare le copie non più necessarie in Netlify e nella posta e verificare il piano e il DPA applicabili. Non attivare servizi a pagamento senza autorizzazione.
